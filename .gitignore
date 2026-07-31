@@ -1,16 +1,8 @@
-# Media folders & files (do not push media)
+# Raw source image directories (unprocessed originals)
 Main/
 Gallery/
-images/
-*.jpg
-*.jpeg
-*.png
-*.JPG
-*.PNG
-*.gif
-*.webp
 
-# OS & System files
+# System & OS files
 .DS_Store
 Thumbs.db
 *.log
