@@ -1,0 +1,19 @@
+# Media folders & files (do not push media)
+Main/
+Gallery/
+images/
+*.jpg
+*.jpeg
+*.png
+*.JPG
+*.PNG
+*.gif
+*.webp
+
+# OS & System files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local
+node_modules/
