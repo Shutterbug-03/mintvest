@@ -504,28 +504,81 @@ p{margin:0}
   color:var(--slate);background:var(--mint-pale);padding:6px 11px;border-radius:6px;
 }
 
-/* ─────────────────────────────  DELIVERY RAIL (signature)  ───────────────────────────── */
+/* ─────────────────────────────  DELIVERY RAIL (animated signature)  ───────────────────────────── */
 .rail{position:relative;margin-top:clamp(46px,5vw,66px)}
-.rail-line{position:absolute;left:0;right:0;top:27px;height:2px;background:rgba(255,255,255,.13);border-radius:2px;overflow:hidden}
+.rail-line{position:absolute;left:0;right:0;top:27px;height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}
 .rail-line i{
-  display:block;height:100%;width:0;border-radius:2px;
-  background:linear-gradient(90deg,var(--mint) 0%,var(--gold) 100%);
+  display:block;height:100%;width:0;border-radius:3px;
+  background:linear-gradient(90deg,var(--mint) 0%,var(--mint-2) 60%,var(--gold) 100%);
   transition:width 1.9s cubic-bezier(.25,.8,.3,1);
+  position:relative;
 }
 .rail.is-on .rail-line i{width:100%}
-.rail-steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.rail-step{text-align:left;opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
-.rail.is-on .rail-step{opacity:1;transform:none}
-.rail.is-on .rail-step:nth-child(2){transition-delay:.22s}
-.rail.is-on .rail-step:nth-child(3){transition-delay:.44s}
-.rail.is-on .rail-step:nth-child(4){transition-delay:.66s}
-.rail-node{
-  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
-  background:#07211D;border:2px solid var(--mint);margin-bottom:18px;
-  box-shadow:0 0 0 8px rgba(7,33,29,1);
+
+/* Traveling light pulse tracer across line */
+.rail.is-on .rail-line i::after{
+  content:"";position:absolute;top:0;left:0;width:120px;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.9),transparent);
+  animation:rail-tracer 3.2s infinite linear;
 }
-.rail-node svg{width:22px;height:22px;stroke:var(--mint);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.rail-step h4{font-family:var(--font-display);font-size:1.24rem;color:#fff;margin-bottom:8px}
+@keyframes rail-tracer{
+  0%{transform:translateX(-100%)}
+  100%{transform:translateX(1000%)}
+}
+
+.rail-steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rail-step{
+  text-align:left;opacity:0;transform:translateY(16px);
+  transition:opacity .7s,transform .7s;
+  cursor:pointer;
+}
+.rail.is-on .rail-step:nth-child(1){transition-delay:.1s}
+.rail.is-on .rail-step:nth-child(2){transition-delay:.3s}
+.rail.is-on .rail-step:nth-child(3){transition-delay:.5s}
+.rail.is-on .rail-step:nth-child(4){transition-delay:.7s}
+
+.rail-node{
+  position:relative;
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  background:#07211D;border:2.5px solid var(--mint);margin-bottom:18px;
+  box-shadow:0 0 0 8px #07211D, 0 0 14px rgba(52,211,153,.3);
+  transition:transform .3s,border-color .3s,box-shadow .3s,background .3s;
+}
+
+/* Sequential blinking & pulsing aura for nodes */
+.rail.is-on .rail-node::before{
+  content:"";position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid var(--mint);
+  opacity:0;
+  animation:node-pulse-blink 4s infinite ease-in-out;
+}
+.rail.is-on .rail-step:nth-child(1) .rail-node::before{animation-delay:0s}
+.rail.is-on .rail-step:nth-child(2) .rail-node::before{animation-delay:1s}
+.rail.is-on .rail-step:nth-child(3) .rail-node::before{animation-delay:2s}
+.rail.is-on .rail-step:nth-child(4) .rail-node::before{animation-delay:3s}
+
+@keyframes node-pulse-blink{
+  0%, 100%{transform:scale(0.9);opacity:0;box-shadow:0 0 0 0 rgba(52,211,153,0.8)}
+  25%{transform:scale(1.35);opacity:1;box-shadow:0 0 20px 8px rgba(52,211,153,0.5)}
+  50%{transform:scale(1.6);opacity:0;box-shadow:0 0 30px 14px rgba(52,211,153,0)}
+}
+
+.rail-node svg{
+  width:22px;height:22px;stroke:var(--mint);fill:none;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .3s,stroke .3s;
+}
+
+/* Hover effects */
+.rail-step:hover .rail-node{
+  transform:scale(1.12);
+  border-color:#fff;
+  background:rgba(52,211,153,.2);
+  box-shadow:0 0 0 8px #07211D, 0 0 28px rgba(52,211,153,.8);
+}
+.rail-step:hover .rail-node svg{transform:scale(1.15) rotate(6deg);stroke:#fff}
+.rail-step:hover h4{color:var(--mint)}
+.rail-step h4{font-family:var(--font-display);font-size:1.24rem;color:#fff;margin-bottom:8px;transition:color .3s}
 .rail-step p{font-size:.87rem;color:#8FAFA8;line-height:1.6;max-width:24ch}
 
 /* ─────────────────────────────  SPLIT / ABOUT  ───────────────────────────── */
