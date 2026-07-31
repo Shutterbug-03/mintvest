@@ -9,3 +9,5 @@ Thumbs.db
 .env
 .env.local
 node_modules/
+WhatsApp Image*.jpeg
+WhatsApp Image*.jpg
