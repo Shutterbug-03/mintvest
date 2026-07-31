@@ -344,55 +344,59 @@ p{margin:0}
   box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.1);
 }
 
-/* floating feature tabs */
+/* floating feature tabs - compact & elegant */
+.hero-visual{position:relative;padding:24px 18px}
 .hero-tab{
   position:absolute;z-index:4;
-  display:flex;align-items:center;gap:12px;
-  background:rgba(255,255,255,0.96);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border:1px solid rgba(255,255,255,0.9);
-  padding:13px 17px;
-  border-radius:16px;
-  box-shadow:0 18px 42px -12px rgba(7,33,29,0.22), 0 4px 12px rgba(7,33,29,0.06);
-  max-width:275px;
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.95);
+  padding:10px 14px;
+  border-radius:14px;
+  box-shadow:0 12px 30px -8px rgba(7,33,29,0.16), 0 2px 8px rgba(7,33,29,0.04);
+  max-width:225px;
   transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s;
 }
 .hero-tab:hover{
-  transform:translateY(-4px);
-  box-shadow:0 24px 50px -14px rgba(7,33,29,0.28), 0 6px 16px rgba(7,33,29,0.08);
+  transform:translateY(-3px) scale(1.02);
+  box-shadow:0 18px 40px -10px rgba(7,33,29,0.22), 0 4px 12px rgba(7,33,29,0.06);
 }
 .hero-tab-icon{
-  width:40px;height:40px;flex:none;
+  width:34px;height:34px;flex:none;
   background:var(--mint-pale);
-  border:1px solid rgba(18,162,131,0.2);
-  border-radius:12px;
+  border:1px solid rgba(18,162,131,0.18);
+  border-radius:10px;
   display:flex;align-items:center;justify-content:center;
   color:var(--mint-deep);
 }
-.hero-tab-text{display:flex;flex-direction:column;gap:2px}
-.hero-tab-title{font-family:var(--font-body);font-size:.9rem;font-weight:700;color:var(--ink);line-height:1.25}
-.hero-tab-sub{font-size:.76rem;font-weight:400;color:var(--slate);line-height:1.35}
+.hero-tab-icon svg{width:17px;height:17px}
+.hero-tab-text{display:flex;flex-direction:column;gap:1px}
+.hero-tab-title{font-family:var(--font-body);font-size:.83rem;font-weight:700;color:var(--ink);line-height:1.2}
+.hero-tab-sub{font-size:.71rem;font-weight:400;color:var(--slate);line-height:1.3;opacity:.9}
 
-/* exact placement for floating tabs */
-.hero-tab--top-left{top:7%;left:-11%}
-.hero-tab--top-right{top:3%;right:-9%}
-.hero-tab--bottom-right{bottom:16%;right:-11%}
-.hero-tab--bottom-left{bottom:4%;left:-9%}
+/* precise placement hovering at edges */
+.hero-tab--top-left{top:4%;left:-16%}
+.hero-tab--top-right{top:1%;right:-14%}
+.hero-tab--bottom-right{bottom:12%;right:-16%}
+.hero-tab--bottom-left{bottom:1%;left:-14%}
 
-@media(max-width:1240px){
+@media(max-width:1300px){
+  .hero-tab--top-left{left:-8%}
+  .hero-tab--top-right{right:-6%}
+  .hero-tab--bottom-right{right:-8%}
+  .hero-tab--bottom-left{left:-6%}
+}
+@media(max-width:1100px){
   .hero-tab--top-left{left:-3%}
-  .hero-tab--top-right{right:-3%}
+  .hero-tab--top-right{right:-2%}
   .hero-tab--bottom-right{right:-3%}
-  .hero-tab--bottom-left{left:-3%}
+  .hero-tab--bottom-left{left:-2%}
 }
 @media(max-width:991px){
-  .hero-visual{padding:0;margin-top:20px}
-  .hero-tab{position:static;max-width:100%}
-  .hero-tab-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-}
-@media(max-width:576px){
-  .hero-tab-grid{grid-template-columns:1fr}
+  .hero-visual{padding:0;margin-top:24px}
+  .hero-tab{position:static;max-width:100%;margin-top:10px}
 }
 
 /* ─────────────────────────────  IMAGE SLOTS  ───────────────────────────── */
