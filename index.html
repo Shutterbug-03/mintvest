@@ -32,7 +32,8 @@
 <meta name="geo.placename" content="Gurgaon, Haryana">
 
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="shortcut icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/favicon.svg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -853,9 +854,121 @@ body.no-scroll{overflow:hidden}
 .foot-base{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:26px;font-size:.8rem;color:#5F7C76}
 .foot-base p{font-family:var(--font-mono);font-size:11px;letter-spacing:.04em}
 
-/* ─────────────────────────────  REVEAL  ───────────────────────────── */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
-.rv.is-in{opacity:1;transform:none}
+/* ─────────────────────────────  POP ANIMATIONS & HERO BRAND TAG  ───────────────────────────── */
+@keyframes popInBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.68) translateY(32px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-5px);
+  }
+  82% {
+    transform: scale(0.97) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes floatPop {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.02);
+  }
+}
+
+.rv, .rv-pop {
+  opacity: 0;
+  transform: scale(0.88) translateY(26px);
+  transition: opacity 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: opacity, transform;
+}
+.rv.is-in, .rv-pop.is-in {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.hero-kicker,
+.hero h1,
+.hero-lead,
+.hero-cta,
+.hero-facts .fact,
+.hero-shot,
+.hero-brand-tag,
+.hero-tab {
+  opacity: 0;
+  animation: popInBounce 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.hero-kicker { animation-delay: 0.08s; }
+.hero h1 { animation-delay: 0.22s; }
+.hero-lead { animation-delay: 0.36s; }
+.hero-cta { animation-delay: 0.50s; }
+.fact:nth-child(1) { animation-delay: 0.64s; }
+.fact:nth-child(2) { animation-delay: 0.76s; }
+.fact:nth-child(3) { animation-delay: 0.88s; }
+
+.hero-shot { animation-delay: 0.30s; }
+.hero-brand-tag { animation-delay: 0.58s; }
+.hero-tab--top-left { animation-delay: 0.72s; }
+.hero-tab--top-right { animation-delay: 0.85s; }
+.hero-tab--bottom-left { animation-delay: 0.98s; }
+.hero-tab--bottom-right { animation-delay: 1.10s; }
+
+.hero-tab {
+  animation: popInBounce 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, floatPop 5s ease-in-out infinite alternate 1.8s;
+}
+
+.hero-brand-tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(7, 33, 29, 0.88);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(79, 231, 177, 0.35);
+  padding: 8px 14px;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3), 0 0 14px rgba(79, 231, 177, 0.25);
+  transition: transform 0.3s cubic-bezier(.2,.7,.3,1), box-shadow 0.3s;
+  animation: popInBounce 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, floatPop 4.5s ease-in-out infinite alternate 1.5s;
+}
+.hero-brand-tag:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4), 0 0 22px rgba(79, 231, 177, 0.45);
+}
+.hero-brand-tag .brand-mark {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+.hero-brand-tag-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.hero-brand-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+}
+.hero-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
 
 /* ─────────────────────────────  RESPONSIVE  ───────────────────────────── */
 @media (max-width:1080px){
@@ -999,6 +1112,22 @@ body.no-scroll{overflow:hidden}
     <div class="hero-visual">
       <figure class="shot hero-shot">
         <img src="images/hero-handover.jpg" alt="Mintvest Solutions team handing over ICU beds and wheelchairs at a CSR programme site in India" width="720" height="828" fetchpriority="high">
+        <div class="hero-brand-tag">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <defs>
+              <linearGradient id="bm-hero" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#4FE7B1"/><stop offset="1" stop-color="#0B6E5D"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="11" fill="url(#bm-hero)"/>
+            <path d="M11 27V14.5l9 7.5 9-7.5V27" fill="none" stroke="#06231E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="12" r="2.1" fill="#06231E"/>
+          </svg>
+          <div class="hero-brand-tag-text">
+            <span class="hero-brand-name">Mintvest</span>
+            <span class="hero-brand-sub">Verified Impact</span>
+          </div>
+        </div>
       </figure>
 
       <div class="hero-tab hero-tab--top-left">
@@ -1048,8 +1177,8 @@ body.no-scroll{overflow:hidden}
 <!-- Logo files go in /images/logos/. Any logo that is missing falls back to a
      monogram tile, so the bar never shows a broken image. -->
 <section class="trust" aria-label="Corporates, funders and institutions we work with">
-  <div class="trust-label">Trusted by corporates, funders, foundations and public health institutions</div>
-  <div class="marquee">
+  <div class="trust-label rv">Trusted by corporates, funders, foundations and public health institutions</div>
+  <div class="marquee rv">
     <div class="marquee-track" id="marqueeTrack">
       <div class="marquee-group" id="marqueeGroup">
         <span class="trust-item">
@@ -1223,7 +1352,7 @@ body.no-scroll{overflow:hidden}
 <!-- ══════════════  DELIVERY RAIL (signature)  ══════════════ -->
 <section class="band band--dark">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head rv">
       <div class="eyebrow">End-to-end support</div>
       <h2 class="h-lg" style="color:#fff">The chain most agencies break, we hold</h2>
       <p class="lead" style="margin-top:20px">
@@ -2133,23 +2262,23 @@ body.no-scroll{overflow:hidden}
   onScroll();
 
   if (!("IntersectionObserver" in window) || reduce) {
-    document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("is-in"); });
+    document.querySelectorAll(".rv, .rv-pop, .rv-pop-bounce").forEach(function(el){ el.classList.add("is-in"); });
     var r = document.getElementById("rail"); if (r) r.classList.add("is-on");
     return;
   }
 
-  /* scroll reveal */
+  /* scroll reveal with spring pop support */
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
       if (!en.isIntersecting) return;
       var el = en.target, sibs = Array.prototype.slice.call(el.parentNode.children);
-      var i = Math.min(sibs.indexOf(el), 5);
-      el.style.transitionDelay = (i * 0.09) + "s";
+      var i = Math.min(sibs.indexOf(el), 8);
+      el.style.transitionDelay = (i * 0.08) + "s";
       el.classList.add("is-in");
       io.unobserve(el);
     });
-  }, {threshold:0.12, rootMargin:"0px 0px -60px 0px"});
-  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+  }, {threshold:0.10, rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll(".rv, .rv-pop, .rv-pop-bounce").forEach(function(el){ io.observe(el); });
 
   /* delivery rail */
   var rail = document.getElementById("rail");
